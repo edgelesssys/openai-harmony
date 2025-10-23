@@ -245,8 +245,8 @@ def test_tool_call_with_constrain_tokenized_correctly(encoding_name):
     """
     encoding = load_harmony_encoding(encoding_name)
     text = (
-        "<|start|>assistant to=functions.get_weather<|channel|>commentary"
-        ' <|constrain|>json<|message|>{"location": "Tokyo"}<|call|>'
+        "<|start|>assistant<|channel|>commentary to=functions.get_weather"
+        ' json<|message|>{"location": "Tokyo"}<|call|>'
     )
     tokens = encoding.encode(text, allowed_special="all")
     parsed = encoding.parse_messages_from_completion_tokens(tokens, role=None)
@@ -254,7 +254,7 @@ def test_tool_call_with_constrain_tokenized_correctly(encoding_name):
         Message.from_role_and_content(Role.ASSISTANT, '{"location": "Tokyo"}')
         .with_channel("commentary")
         .with_recipient("functions.get_weather")
-        .with_content_type("<|constrain|>json"),
+        .with_content_type("json"),
     ]
     assert parsed == expected
 

@@ -1254,7 +1254,7 @@ impl StreamableParser {
                     .context("message header did not contain a role")?;
                 role_str_opt = Some((*role_str).to_string());
                 let parsed_role = Role::try_from(*role_str);
-                let out = match parsed_role {
+                match parsed_role {
                     Ok(r) => r,
                     Err(_) => {
                         // If recipient is present, treat as tool call
@@ -1265,8 +1265,7 @@ impl StreamableParser {
                             return Err(anyhow::anyhow!("Unknown role: {}", role_str));
                         }
                     }
-                };
-                out
+                }
             }
         };
 
